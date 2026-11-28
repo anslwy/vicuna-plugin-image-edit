@@ -8,7 +8,7 @@
     {
       "id": "studio",
       "label": "Image Studio",
-      "transport": "stdio",
+      "type": "stdio",
       "command": "npx",
       "args": [
         "-y",
