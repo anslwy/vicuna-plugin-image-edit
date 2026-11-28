@@ -1,6 +1,6 @@
 # Image Studio (Gemini & OpenAI) — Vicuna MCP Plugin
 
-Edit photos into new styles (like Studio Ghibli watercolor art) and generate images directly from Vicuna using **Google Gemini** (`gemini-2.5-flash-image`) or **OpenAI** (`gpt-image-1`).
+Edit photos into new styles (like Studio Ghibli watercolor art) and generate images directly from Vicuna using **Google Gemini** (`gemini-2.5-flash-image`) or **OpenAI** (`gpt-image-1-mini`).
 
 Zero external npm dependencies — runs directly on Node.js 18+.
 
@@ -10,7 +10,7 @@ Zero external npm dependencies — runs directly on Node.js 18+.
 2. Paste `anslwy/vicuna-plugin-image-edit` and click **Install**.
 3. Click **Configure** on **Image Studio** and add at least one API key:
    - **Gemini API Key** (`GEMINI_API_KEY`) — free tier available via [Google AI Studio](https://aistudio.google.com/apikey) (`gemini-2.5-flash-image`).
-   - **OpenAI API Key** (`OPENAI_API_KEY`) — uses `gpt-image-1` via [OpenAI Platform](https://platform.openai.com/api-keys).
+   - **OpenAI API Key** (`OPENAI_API_KEY`) — uses `gpt-image-1-mini` via [OpenAI Platform](https://platform.openai.com/api-keys).
 
 When both keys are configured, `provider: "auto"` prefers Gemini and falls back to OpenAI when only an OpenAI key is set.
 
@@ -24,7 +24,7 @@ Parameters:
 - `prompt` (required): editing instructions.
 - `provider` (optional): `"auto"` (default), `"gemini"`, or `"openai"`.
 - `output_path` (optional): destination file path (defaults to `~/vicuna/cache/image-edit/`).
-- `model` (optional): override the default model (`gemini-2.5-flash-image` or `gpt-image-1`).
+- `model` (optional): override the default model (`gemini-2.5-flash-image` or `gpt-image-1-mini`).
 
 ### `generate_image`
 Generate a new image from a text prompt.

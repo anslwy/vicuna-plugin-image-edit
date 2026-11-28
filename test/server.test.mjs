@@ -350,7 +350,7 @@ test("OpenAI edit_image and generate_image save PNG and return text + image bloc
     assert.equal(editReq.headers["authorization"], "Bearer test-openai-key");
     assert.match(editReq.headers["content-type"], /^multipart\/form-data;/);
     const multipartText = editReq.body.toString("latin1");
-    assert.match(multipartText, /name="model"\r\n\r\ngpt-image-1/);
+    assert.match(multipartText, /name="model"\r\n\r\ngpt-image-1-mini/);
     assert.match(multipartText, /name="prompt"\r\n\r\nConvert this photo into Studio Ghibli/);
     assert.match(multipartText, /filename="photo\.png"/);
 
@@ -379,7 +379,7 @@ test("OpenAI edit_image and generate_image save PNG and return text + image bloc
     assert.equal(genReq.headers["authorization"], "Bearer test-openai-key");
     const genBody = JSON.parse(genReq.body.toString("utf8"));
     assert.deepEqual(genBody, {
-      model: "gpt-image-1",
+      model: "gpt-image-1-mini",
       prompt: "A misty mountain valley in watercolor",
       size: "1024x1024"
     });

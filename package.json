@@ -1,6 +1,6 @@
 {
   "name": "vicuna-plugin-image-edit",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Zero-dependency MCP server for AI image editing and generation via Google Gemini and OpenAI",
   "type": "module",
   "bin": {

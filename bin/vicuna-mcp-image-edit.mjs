@@ -10,7 +10,7 @@ const SERVER_NAME = "vicuna-mcp-image-edit";
 const SERVER_VERSION = "0.1.0";
 const DEFAULT_PROTOCOL_VERSION = "2024-11-05";
 const DEFAULT_GEMINI_MODEL = "gemini-2.5-flash-image";
-const DEFAULT_OPENAI_MODEL = "gpt-image-1";
+const DEFAULT_OPENAI_MODEL = "gpt-image-1-mini";
 
 const MISSING_KEY_MESSAGE =
   "No image API key is configured. Add a Gemini API key (free tier available at https://aistudio.google.com/apikey) or an OpenAI API key in Vicuna Settings -> Plugins -> Image Edit -> Configure.";
@@ -19,7 +19,7 @@ const TOOLS = [
   {
     name: "edit_image",
     description:
-      "Edit or restyle an existing image on disk (for example, converting a photo into Studio Ghibli watercolor anime art) using Google Gemini (gemini-2.5-flash-image) or OpenAI (gpt-image-1). Saves the result to disk and returns both the saved path and an inline image.",
+      "Edit or restyle an existing image on disk (for example, converting a photo into Studio Ghibli watercolor anime art) using Google Gemini (gemini-2.5-flash-image) or OpenAI (gpt-image-1-mini). Saves the result to disk and returns both the saved path and an inline image.",
     inputSchema: {
       type: "object",
       properties: {
@@ -47,7 +47,7 @@ const TOOLS = [
         model: {
           type: "string",
           description:
-            "Optional model override (defaults: 'gemini-2.5-flash-image' for Gemini, 'gpt-image-1' for OpenAI)."
+            "Optional model override (defaults: 'gemini-2.5-flash-image' for Gemini, 'gpt-image-1-mini' for OpenAI)."
         }
       },
       required: ["image_path", "prompt"],
@@ -57,7 +57,7 @@ const TOOLS = [
   {
     name: "generate_image",
     description:
-      "Generate a new image from a text prompt using Google Gemini (gemini-2.5-flash-image) or OpenAI (gpt-image-1). Saves the result to disk and returns both the saved path and an inline image.",
+      "Generate a new image from a text prompt using Google Gemini (gemini-2.5-flash-image) or OpenAI (gpt-image-1-mini). Saves the result to disk and returns both the saved path and an inline image.",
     inputSchema: {
       type: "object",
       properties: {
@@ -80,7 +80,7 @@ const TOOLS = [
         model: {
           type: "string",
           description:
-            "Optional model override (defaults: 'gemini-2.5-flash-image' for Gemini, 'gpt-image-1' for OpenAI)."
+            "Optional model override (defaults: 'gemini-2.5-flash-image' for Gemini, 'gpt-image-1-mini' for OpenAI)."
         },
         size: {
           type: "string",
