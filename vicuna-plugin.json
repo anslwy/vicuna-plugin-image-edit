@@ -1,0 +1,38 @@
+{
+  "id": "image-edit",
+  "name": "Image Studio (Gemini & OpenAI)",
+  "version": "0.1.0",
+  "description": "Edit photos into new styles (such as Studio Ghibli watercolor art) and generate images using Google Gemini or OpenAI.",
+  "icon": "image-edit.svg",
+  "mcpServers": [
+    {
+      "id": "studio",
+      "label": "Image Studio",
+      "transport": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "github:anslwy/vicuna-plugin-image-edit"
+      ],
+      "installHint": "Requires Node.js 18+ (npx)",
+      "secrets": [
+        {
+          "key": "GEMINI_API_KEY",
+          "label": "Gemini API Key",
+          "description": "Free tier available via Google AI Studio (gemini-2.5-flash-image)",
+          "helpUrl": "https://aistudio.google.com/apikey",
+          "placeholder": "AIza…",
+          "required": false
+        },
+        {
+          "key": "OPENAI_API_KEY",
+          "label": "OpenAI API Key",
+          "description": "Uses gpt-image-1 via OpenAI Images API",
+          "helpUrl": "https://platform.openai.com/api-keys",
+          "placeholder": "sk-…",
+          "required": false
+        }
+      ]
+    }
+  ]
+}
