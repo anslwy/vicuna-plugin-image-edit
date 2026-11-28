@@ -2,13 +2,13 @@
 
 Edit photos into new styles (like Studio Ghibli watercolor art) and generate images directly from Vicuna using **Google Gemini** (`gemini-2.5-flash-image`) or **OpenAI** (`gpt-image-1-mini`).
 
-Zero external npm dependencies — runs directly on Node.js 18+.
+Ships as a standalone zero-dependency Rust binary (`vicuna-mcp-image-edit`) for Linux, macOS, and Windows — no Node.js, npm, or runtime setup required.
 
 ## Install in Vicuna
 
 1. Open **Vicuna Settings -> Plugins**.
 2. Paste `anslwy/vicuna-plugin-image-edit` and click **Install**.
-3. Click **Configure** on **Image Studio** and add at least one API key:
+3. Open **Image Studio -> Keys** and add at least one API key:
    - **Gemini API Key** (`GEMINI_API_KEY`) — free tier available via [Google AI Studio](https://aistudio.google.com/apikey) (`gemini-2.5-flash-image`).
    - **OpenAI API Key** (`OPENAI_API_KEY`) — uses `gpt-image-1-mini` via [OpenAI Platform](https://platform.openai.com/api-keys).
 
@@ -25,6 +25,7 @@ Parameters:
 - `provider` (optional): `"auto"` (default), `"gemini"`, or `"openai"`.
 - `output_path` (optional): destination file path (defaults to `~/vicuna/cache/image-edit/`).
 - `model` (optional): override the default model (`gemini-2.5-flash-image` or `gpt-image-1-mini`).
+- `size` (optional): OpenAI size (e.g. `"1024x1024"`, `"1536x1024"`, `"1024x1536"`, `"auto"`).
 
 ### `generate_image`
 Generate a new image from a text prompt.
@@ -50,7 +51,9 @@ Both tools save the resulting image to disk and return:
 ## Development & Tests
 
 ```bash
-node --test
+cargo fmt --check
+cargo test
+cargo build --release
 ```
 
 Environment variable overrides for local testing:
