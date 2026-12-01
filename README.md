@@ -7,7 +7,7 @@ Ships as a standalone zero-dependency Rust binary (`vicuna-mcp-image-edit`) for 
 ## Install in Vicuna
 
 1. Open **Vicuna Settings -> Plugins**.
-2. Paste `anslwy/vicuna-plugin-image-edit` and click **Install**.
+2. Paste `vicuna-app/vicuna-plugin-image-edit` and click **Install**.
 3. Open **Image Studio -> Keys** and add at least one API key:
    - **Gemini API Key** (`GEMINI_API_KEY`) — free tier available via [Google AI Studio](https://aistudio.google.com/apikey) (`gemini-2.5-flash-image`).
    - **OpenAI API Key** (`OPENAI_API_KEY`) — uses `gpt-image-1-mini` via [OpenAI Platform](https://platform.openai.com/api-keys).
